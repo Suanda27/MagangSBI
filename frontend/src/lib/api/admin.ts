@@ -1,5 +1,5 @@
 import { api } from "./client";
-import { unduhBerkas } from "./unduh";
+import { unduhLaporanFormat, type FormatEkspor } from "./unduh";
 import type { PicDetailApi, PicTiketApi, StatusApi } from "./pic";
 import type { Role, User } from "./types";
 
@@ -360,7 +360,7 @@ export async function getLaporanAdmin(params: FilterLaporan & { page?: number; p
   return data;
 }
 
-/** GET /api/admin/laporan/ekspor: seluruh hasil filter sebagai berkas CSV (diunduh lewat sesi login, jadi bukan tautan biasa). */
-export async function unduhLaporanCsv(params: FilterLaporan = {}): Promise<{ blob: Blob; nama: string }> {
-  return unduhBerkas("/api/admin/laporan/ekspor", params, "laporan-tiket.csv");
+/** GET /api/admin/laporan/ekspor: seluruh hasil filter sebagai berkas CSV, Excel, atau PDF (diunduh lewat sesi login, jadi bukan tautan biasa). */
+export function unduhLaporanAdmin(format: FormatEkspor, params: FilterLaporan = {}): Promise<{ blob: Blob; nama: string }> {
+  return unduhLaporanFormat("/api/admin/laporan/ekspor", format, params, "laporan-tiket");
 }

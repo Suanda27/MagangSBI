@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BarChart3, CheckCircle2, Download, Gauge, Printer, Timer, Inbox } from "lucide-react";
+import { BarChart3, CheckCircle2, Gauge, Printer, Timer, Inbox } from "lucide-react";
 import { CountUp } from "@/components/fx/motion";
 import { PageHeader, StatCard, delay } from "@/components/shared/display";
 import { SelectField } from "@/components/shared/form-controls";
+import { MenuEkspor } from "@/components/shared/menu-ekspor";
 import { getSections } from "@/lib/api/auth";
 import { errorMessage } from "@/lib/api/errors";
-import { getLaporanPic, unduhLaporanPicCsv, type FilterLaporanPic, type LaporanPicApi } from "@/lib/api/pic";
-import { simpanBlob } from "@/lib/api/unduh";
+import { getLaporanPic, unduhLaporanPic, type FilterLaporanPic, type LaporanPicApi } from "@/lib/api/pic";
 import { usePicStore } from "@/lib/pic/store";
 import type { Section } from "@/lib/api/types";
 
@@ -85,7 +85,6 @@ export default function LaporanPage() {
   const [sections, setSections] = useState<Section[]>([]);
   const [data, setData] = useState<LaporanPicApi | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
-  const [mengunduh, setMengunduh] = useState(false);
 
   useEffect(() => {
     getSections().then(setSections).catch(() => undefined);
@@ -110,18 +109,6 @@ export default function LaporanPage() {
     };
   }, [kunci]);
 
-  const unduh = async () => {
-    setMengunduh(true);
-    try {
-      simpanBlob(await unduhLaporanPicCsv(filter));
-      toast({ tone: "success", title: "Laporan diekspor", desc: "Berkas CSV berisi tiket yang Anda tangani sesuai filter." });
-    } catch (e) {
-      toast({ tone: "error", title: "Ekspor gagal", desc: errorMessage(e, "Gagal mengunduh laporan.") });
-    } finally {
-      setMengunduh(false);
-    }
-  };
-
   const s = data?.per_status;
   const total = data?.total ?? 0;
   const aktif = s ? s.in_progress + s.pending : 0;
@@ -143,7 +130,11 @@ export default function LaporanPage() {
         actions={
           <>
             <button onClick={() => window.print()} className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:border-blue-200 hover:text-blue-800 transition-all"><Printer className="w-4 h-4" /> Cetak</button>
-            <button onClick={unduh} disabled={mengunduh} className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg shadow-sm transition-all"><Download className="w-4 h-4" /> {mengunduh ? "Menyiapkan..." : "Ekspor CSV"}</button>
+            <MenuEkspor
+              unduh={(format) => unduhLaporanPic(format, filter)}
+              onSelesai={(format) => toast({ tone: "success", title: "Laporan diekspor", desc: `Berkas ${format === "excel" ? "Excel" : format.toUpperCase()} berisi tiket yang Anda tangani sesuai filter.` })}
+              onGalat={(pesan) => toast({ tone: "error", title: "Ekspor gagal", desc: pesan })}
+            />
           </>
         }
       />

@@ -321,10 +321,12 @@ Baris rekap berpaginasi (`data`, `meta`; `per_page` bawaan 15, maks 100) dan `ri
 (`jumlah`, `rata_rata_jam` sejak diajukan sampai selesai, `tanpa_revisi_persen`; keduanya `null` bila belum ada tiket selesai).
 Nilai tidak valid dijawab 422.
 
-## `GET /api/admin/laporan/ekspor`
-Seluruh hasil filter sebagai berkas CSV (UTF-8 dengan BOM, pemisah titik koma supaya terbuka rapi di Excel pengaturan regional Indonesia).
+## `GET /api/admin/laporan/ekspor?format=csv|excel|pdf`
+Seluruh hasil filter sebagai berkas. `format` boleh dikosongkan (bawaan `csv`); nilai selain `csv`, `excel`, `pdf` dijawab 422.
+CSV: UTF-8 dengan BOM, pemisah titik koma supaya terbuka rapi di Excel pengaturan regional Indonesia.
 Tidak terpengaruh `page` atau `per_page`. Dibatasi 20 permintaan per menit.
 Sel yang diawali `=`, `+`, `-`, `@` diberi tanda petik di depan agar tidak dijalankan Excel sebagai rumus (CSV injection).
 Nama berkas dibaca frontend dari header `Content-Disposition` (diekspos lewat `config/cors.php`).
 
-**Format PDF dan .xlsx** menunggu layanan ekspor bersama (PEMBAGIAN-TUGAS: milik Syifa); saat ini tersedia CSV dan tombol Cetak browser.
+**Excel (.xlsx)** menyimpan semua isian pengguna sebagai teks (bukan rumus). **PDF** memuat judul, filter aktif (periode, section, layanan, PIC, plant, status), dan ringkasan,
+dibatasi `EksporTiket::MAKS_BARIS_PDF` (100) tiket dan dijawab 422 bila terlampaui. Ketiga format disajikan oleh `App\Services\EksporTiket`.

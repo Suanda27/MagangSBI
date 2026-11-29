@@ -1,5 +1,5 @@
 import { api } from "./client";
-import { unduhBerkas } from "./unduh";
+import { unduhLaporanFormat, type FormatEkspor } from "./unduh";
 
 /**
  * Endpoint modul PIC (lihat docs/api-pic.md). Semua melempar ApiError saat gagal:
@@ -137,7 +137,7 @@ export async function getLaporanPic(params: FilterLaporanPic = {}): Promise<Lapo
   return data.data;
 }
 
-/** GET /api/pic/laporan/ekspor: tiket yang PIC ini tangani (sesuai filter) sebagai berkas CSV. */
-export function unduhLaporanPicCsv(params: FilterLaporanPic = {}): Promise<{ blob: Blob; nama: string }> {
-  return unduhBerkas("/api/pic/laporan/ekspor", params, "laporan-pic.csv");
+/** GET /api/pic/laporan/ekspor: tiket yang PIC ini tangani (sesuai filter) sebagai berkas CSV, Excel, atau PDF. */
+export function unduhLaporanPic(format: FormatEkspor, params: FilterLaporanPic = {}): Promise<{ blob: Blob; nama: string }> {
+  return unduhLaporanFormat("/api/pic/laporan/ekspor", format, params, "laporan-pic");
 }
