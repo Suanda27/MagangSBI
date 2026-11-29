@@ -51,7 +51,7 @@ const PARTICLES = [
 
 const FEATURES = [
   { icon: BadgeCheck, label: "Pelacakan langsung (Real-time)" },
-  { icon: Clock, label: "Respons SLA terukur" },
+  { icon: Clock, label: "Pelacakan status real-time" },
   { icon: Shield, label: "Akses masuk tunggal terpusat" },
   { icon: Headset, label: "Dukungan khusus dari PIC" },
 ];
@@ -222,7 +222,7 @@ export default function LoginPage() {
 
         {/* Bottom copyright / metadata */}
         <div className="login-reveal relative z-10 text-xs text-blue-200/60 flex items-center justify-between pt-6" style={d(1000)}>
-          <span>© 2026 PT Solusi Bangun Indonesia Tbk</span>
+          <span>© 2026 PT Sumitomo Wiring Systems Batam Indonesia</span>
           <div className="flex gap-4 font-medium text-blue-200/70">
             <a href="#" className="hover:text-white transition-colors">Privasi</a>
             <a href="#" className="hover:text-white transition-colors">Ketentuan</a>
@@ -413,17 +413,6 @@ export default function LoginPage() {
               Daftar Akun Baru
             </Link>
           </div>
-
-          {process.env.NODE_ENV === "development" && (
-            <div className="login-reveal mt-6 pt-4 text-center" style={d(850)}>
-              <span className="text-xs text-slate-400 block mb-3 font-medium">Pintasan Navigasi Prototipe:</span>
-              <div className="flex justify-center flex-wrap gap-2 text-xs font-semibold">
-                <button onClick={() => router.push('/admin/dashboard')} className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition-all duration-200 border border-slate-200 shadow-sm hover:-translate-y-0.5 hover:shadow-md">Dashboard Faiz (Admin)</button>
-                <button onClick={() => router.push('/employee/dashboard')} className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition-all duration-200 border border-slate-200 shadow-sm hover:-translate-y-0.5 hover:shadow-md">Dashboard Syifa (Karyawan)</button>
-              </div>
-            </div>
-
-          )}
 
         </div>
       </div>
