@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Inbox, Hourglass, CheckCircle2, BarChart3, User, LogOut, X, Wrench, type LucideIcon } from "lucide-react";
-import { useAuth } from "@/lib/auth/auth-context";
+import { LayoutDashboard, Inbox, Hourglass, CheckCircle2, BarChart3, User, X, Wrench, type LucideIcon } from "lucide-react";
 import { useRingkasan } from "@/lib/pic/store";
+import TombolLogout from "@/components/shared/tombol-logout";
 
 interface PicSidebarProps {
   isOpen: boolean;
@@ -17,7 +17,6 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 
 export default function PicSidebar({ isOpen, setIsOpen }: PicSidebarProps) {
   const pathname = usePathname();
-  const { logout } = useAuth();
   const r = useRingkasan();
 
   const groups: { title: string; links: NavItem[] }[] = [
@@ -100,13 +99,7 @@ export default function PicSidebar({ isOpen, setIsOpen }: PicSidebarProps) {
         </div>
 
         <div className="relative p-4 border-t border-slate-100">
-          <button
-            onClick={() => void logout()}
-            className="group/logout w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all duration-300"
-          >
-            <LogOut className="w-[18px] h-[18px] text-slate-400 transition-all duration-300 group-hover/logout:text-red-500 group-hover/logout:translate-x-1" />
-            <span>Logout</span>
-          </button>
+          <TombolLogout />
         </div>
       </aside>
     </>
