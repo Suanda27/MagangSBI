@@ -46,6 +46,7 @@ Ada 2 temuan tinggi (K-1, K-2), **keduanya sudah diperbaiki**. Dari 3 temuan sed
 Pendaftar mandiri langsung berstatus aktif dan berperan Karyawan (keputusan PRD D9, dan peran memang tidak bisa diubah lewat request). Namun `REGISTER_ALLOWED_EMAIL_DOMAINS` kosong berarti **siapa pun dengan email apa saja** bisa membuat akun dan mengakses portal. Kebijakan sandi bawaan hanya minimal 8 karakter tanpa syarat kompleksitas.
 - **Perbaikan:** isi `REGISTER_ALLOWED_EMAIL_DOMAINS` dengan domain perusahaan, dan pertimbangkan `REGISTER_PASSWORD_MIXED_CASE=true` dan `REGISTER_PASSWORD_NUMBERS=true`. Bila pendaftaran bebas tidak diinginkan, ubah `REGISTER_DEFAULT_STATUS=nonaktif` agar Admin menyetujui akun baru (keputusan produk).
 - **Yang sudah disiapkan:** `backend/.env.production.example` memuat `REGISTER_ALLOWED_EMAIL_DOMAINS` bertanda GANTI. `php artisan keamanan:periksa` **menggagalkan** penerapan bila daftar domain kosong, dan memberi peringatan bila sandi tanpa huruf besar-kecil dan angka. Kebijakan sandi di templat tetap 8 karakter karena petunjuk di form registrasi dan Admin menyebut "Min. 8 karakter"; menaikkannya perlu mengubah teks petunjuk itu juga (keputusan produk).
+- **Keputusan: email pribadi boleh dipakai.** Aplikasi tidak mengirim email apa pun (notifikasi hanya di dalam aplikasi) dan pengguna juga bisa masuk dengan NIK, jadi jenis email tidak mempengaruhi fungsi. Syaratnya ada pagar lain: salah satu dari (a) domain email dibatasi, atau (b) `REGISTER_DEFAULT_STATUS=nonaktif` sehingga akun baru menunggu persetujuan Admin (diaktifkan di halaman Pengguna). `php artisan keamanan:periksa` hanya menggagalkan bila domain tidak dibatasi **dan** akun baru langsung aktif. Catatan: pada pilihan (b) pesan saat pendaftar mencoba masuk adalah "Akun Anda dinonaktifkan. Hubungi Administrator", bukan "menunggu persetujuan".
 
 ### K-4 (Sedang, ALAT TERSEDIA, NILAI DIISI SAAT PENERAPAN): cookie sesi belum dipaksa Secure
 `SESSION_SECURE_COOKIE` kosong, sehingga cookie tidak ditandai `Secure`. Di HTTPS ini harus `true`. `SESSION_DOMAIN`, `SANCTUM_STATEFUL_DOMAINS`, dan `FRONTEND_URL` juga harus diganti dari nilai `localhost`. Frontend dan backend harus berada pada situs yang sama (mis. `app.contoh.co.id` dan `api.contoh.co.id` dengan `SESSION_DOMAIN=.contoh.co.id`), karena Sanctum mode SPA memakai cookie.
@@ -75,6 +76,11 @@ Respons backend dan frontend tidak memuat `X-Frame-Options` atau `frame-ancestor
 ### K-9 (Perlu dicek manual)
 - Repositori memuat dua dokumen pribadi di root: `LAPORAN TA SIFA DONE.pdf` dan `PROPOSAL FAIZ DONE.pdf`. Bila repositori GitHub berstatus **public**, dokumen itu terbuka untuk umum. Periksa di GitHub: Settings, General, bagian Danger Zone (visibilitas). Bila perlu, pindahkan dari repo.
 - Proteksi branch `main` dan `dev` (wajib PR, wajib ulasan) tidak dapat saya periksa dari sini. Periksa di Settings, Branches.
+
+### K-10 (Rendah, SUDAH DIPERBAIKI): "Lupa kata sandi" di halaman login tidak berfungsi
+Tombol "Kirim Instruksi" hanya menampilkan pesan sukses di frontend dan **tidak memanggil backend**, sehingga pengguna mengira instruksi pemulihan terkirim padahal tidak ada yang dikirim. Aplikasi memang tidak punya pengiriman email, jadi reset sandi lewat email belum ada.
+- **Perbaikan yang diterapkan:** dialog diganti dengan penjelasan jujur dan langkah yang benar-benar berjalan: hubungi Administrator dengan menyebut NIK, Administrator menetapkan sandi sementara (lewat halaman edit pengguna), lalu pengguna menggantinya di halaman Pengaturan. State dan fungsi palsunya dihapus.
+- **Jalan keluar jangka panjang (bila diinginkan):** reset sandi lewat email butuh SMTP dan token pemulihan di backend; belum termasuk lingkup saat ini.
 
 ## 3. Yang diperiksa dan lulus (bukti)
 
@@ -118,7 +124,7 @@ Nilai `.env` backend yang **wajib diganti** (jangan salin dari `.env.example`):
 | `SESSION_DOMAIN` | domain induk, mis. `.contoh.co.id` |
 | `SANCTUM_STATEFUL_DOMAINS` | hanya domain frontend (tanpa `localhost`) |
 | `FRONTEND_URL` | URL HTTPS frontend |
-| `REGISTER_ALLOWED_EMAIL_DOMAINS` | domain email perusahaan |
+| `REGISTER_ALLOWED_EMAIL_DOMAINS` | domain email perusahaan, atau kosong bila email pribadi dipakai (lalu set `REGISTER_DEFAULT_STATUS=nonaktif`) |
 | `LOG_LEVEL` | `warning` atau `error` |
 | `SEED_DEFAULT_PASSWORD` | tidak dipakai di produksi (seeder akun menolak berjalan di luar lokal) |
 

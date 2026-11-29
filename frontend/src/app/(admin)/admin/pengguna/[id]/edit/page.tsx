@@ -182,7 +182,7 @@ function FormEdit({ user, sections }: { user: User; sections: SectionAdminApi[] 
               <Galat pesan={err.nik} />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-slate-700">Email Perusahaan <span className="text-rose-500">*</span></label>
+              <label className="text-xs font-semibold text-slate-700">Email <span className="text-rose-500">*</span></label>
               <div className="relative flex items-center"><AtSign className="absolute left-3 w-[18px] h-[18px] text-slate-400" /><input value={email} onChange={(e) => setEmail(e.target.value)} type="email" className={`${inputDasar} ${salah("email")}`} /></div>
               <Galat pesan={err.email} />
             </div>

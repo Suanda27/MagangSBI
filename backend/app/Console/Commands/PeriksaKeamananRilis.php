@@ -101,10 +101,17 @@ class PeriksaKeamananRilis extends Command
 
     private function periksaRegistrasi(): void
     {
+        // Email pribadi boleh dipakai (domain tidak dibatasi), asalkan ada pagar lain: akun baru menunggu persetujuan Admin.
         $domain = (array) config('register.allowed_email_domains');
-        $this->catat($domain !== [], 'REGISTER_ALLOWED_EMAIL_DOMAINS', $domain === []
-            ? 'kosong: siapa pun dengan email apa saja bisa mendaftar dan langsung aktif (K-3)'
-            : 'dibatasi ke '.implode(', ', $domain));
+        $perluPersetujuan = StatusAkun::tryFrom((string) config('register.default_status')) === StatusAkun::Nonaktif;
+
+        if ($domain !== []) {
+            $this->catat(true, 'Pendaftaran akun (K-3)', 'dibatasi ke domain '.implode(', ', $domain));
+        } elseif ($perluPersetujuan) {
+            $this->catat(true, 'Pendaftaran akun (K-3)', 'domain email tidak dibatasi, tetapi akun baru nonaktif sampai disetujui Admin');
+        } else {
+            $this->catat(false, 'Pendaftaran akun (K-3)', 'domain tidak dibatasi DAN akun baru langsung aktif: siapa pun bisa mendaftar dan masuk. Isi REGISTER_ALLOWED_EMAIL_DOMAINS atau set REGISTER_DEFAULT_STATUS=nonaktif');
+        }
 
         $sandi = (array) config('register.password');
         $this->catat(($sandi['min'] ?? 0) >= 8, 'Panjang sandi minimal', 'minimal 8 karakter (sekarang '.($sandi['min'] ?? '?').')');

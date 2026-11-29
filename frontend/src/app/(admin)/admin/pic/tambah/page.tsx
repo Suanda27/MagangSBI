@@ -152,7 +152,7 @@ export default function TambahPicPage() {
                     <span className="text-sm font-semibold text-slate-900">{dipilih.bagian?.nama_bagian ?? "—"}</span>
                   </div>
                   <div className="flex flex-col justify-center bg-white p-3 rounded-lg shadow-sm sm:col-span-2">
-                    <span className="text-xs text-slate-500">Email Korporat</span>
+                    <span className="text-xs text-slate-500">Email</span>
                     <div className="flex items-center gap-1.5 text-slate-900 font-medium text-sm mt-0.5"><Mail className="w-4 h-4 text-slate-400" /> {dipilih.email}</div>
                   </div>
                 </div>

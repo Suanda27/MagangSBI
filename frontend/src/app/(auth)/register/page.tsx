@@ -42,7 +42,7 @@ const PARTICLES = [
 ];
 
 const REQUIREMENTS = [
-  "Alamat email resmi perusahaan (@sbi.co.id / @company.com)",
+  "Alamat email aktif yang dapat dihubungi",
   "Nomor Induk Karyawan (NIK) yang masih aktif",
   "Verifikasi departemen / section penempatan kerja",
 ];
@@ -285,7 +285,7 @@ export default function RegisterPage() {
             <span className="login-gradient-text">Sederhanakan layanan permintaan internal Anda.</span>
           </h1>
           <p className="login-reveal mt-4 text-blue-100/80 text-base leading-relaxed font-normal" style={d(350)}>
-            Ajukan, pantau, dan kelola permintaan layanan internal melalui satu platform terpusat. Daftarkan akun korporat Anda untuk memulai.
+            Ajukan, pantau, dan kelola permintaan layanan internal melalui satu platform terpusat. Daftarkan akun Anda untuk memulai.
           </p>
 
           {/* Requirements */}
@@ -405,7 +405,7 @@ export default function RegisterPage() {
                 <div className="login-reveal grid grid-cols-1 sm:grid-cols-2 gap-4" style={d(450)}>
                   <div className="space-y-1.5">
                     <Label htmlFor="email" className="text-slate-700 font-semibold">
-                      Email Perusahaan <span className="text-red-500">*</span>
+                      Email <span className="text-red-500">*</span>
                     </Label>
                     <div className="login-input-wrap group">
                       <span className={iconCls}>
@@ -415,7 +415,7 @@ export default function RegisterPage() {
                         id="email"
                         name="email"
                         type="email"
-                        placeholder="nama@sbi.co.id"
+                        placeholder="nama@email.com"
                         value={formData.email}
                         onChange={handleChange}
                         className={inputCls(!!errors.email)}

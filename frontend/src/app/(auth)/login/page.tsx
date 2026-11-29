@@ -71,8 +71,6 @@ export default function LoginPage() {
   
   // Modal state
   const [isForgotModalOpen, setIsForgotModalOpen] = useState(false);
-  const [resetEmail, setResetEmail] = useState("");
-  const [resetSuccess, setResetSuccess] = useState(false);
 
   // Efek spotlight mengikuti kursor di panel branding (tanpa re-render)
   const brandRef = useRef<HTMLDivElement>(null);
@@ -135,19 +133,6 @@ export default function LoginPage() {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const sendResetRequest = () => {
-    if (!resetEmail) {
-      alert("Mohon masukkan NIK atau Email Anda");
-      return;
-    }
-    setResetSuccess(true);
-    setTimeout(() => {
-      setIsForgotModalOpen(false);
-      setResetSuccess(false);
-      setResetEmail("");
-    }, 2000);
   };
 
   return (
@@ -288,39 +273,35 @@ export default function LoginPage() {
                       <div className="login-pop w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-2">
                         <Lock className="w-6 h-6" />
                       </div>
-                      <DialogTitle>Atur Ulang Kata Sandi</DialogTitle>
+                      <DialogTitle>Lupa Kata Sandi?</DialogTitle>
                       <DialogDescription>
-                        Masukkan NIK karyawan atau email perusahaan yang terdaftar untuk menerima instruksi pemulihan.
+                        Kata sandi diatur ulang oleh Administrator sistem. Aplikasi ini tidak mengirim email pemulihan.
                       </DialogDescription>
                     </DialogHeader>
-                    
-                    <div className="space-y-4 pt-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="resetEmail">NIK atau Alamat Email</Label>
-                        <Input 
-                          id="resetEmail" 
-                          placeholder="contoh: EMP-2023-0842 atau nama@sbi.co.id" 
-                          value={resetEmail}
-                          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setResetEmail(e.target.value)}
-                        />
-                      </div>
-                      
-                      {resetSuccess && (
-                        <div className="p-3 bg-green-50 text-green-700 text-xs rounded-lg border border-green-200 animate-in fade-in slide-in-from-top-2 flex items-center gap-2">
-                          <CheckCircle2 className="login-pop w-4 h-4 flex-shrink-0" />
-                          Instruksi pemulihan kata sandi telah dikirimkan ke email terdaftar Anda.
-                        </div>
-                      )}
-                      
-                      <div className="flex justify-end pt-2">
-                        <Button 
-                          type="button" 
-                          className="bg-blue-700 hover:bg-blue-800 text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-700/30 active:translate-y-0" 
-                          onClick={sendResetRequest}
-                        >
-                          Kirim Instruksi
-                        </Button>
-                      </div>
+
+                    <ol className="space-y-3 pt-1 text-sm text-slate-600">
+                      <li className="flex gap-3">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[11px] font-semibold text-blue-700">1</span>
+                        <span>Hubungi Administrator sistem dan sebutkan <strong className="font-semibold text-slate-800">NIK</strong> Anda.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[11px] font-semibold text-blue-700">2</span>
+                        <span>Administrator menetapkan kata sandi sementara untuk akun Anda.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[11px] font-semibold text-blue-700">3</span>
+                        <span>Setelah masuk, segera ganti kata sandi di halaman Pengaturan.</span>
+                      </li>
+                    </ol>
+
+                    <div className="flex justify-end pt-2">
+                      <Button
+                        type="button"
+                        className="bg-blue-700 hover:bg-blue-800 text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-700/30 active:translate-y-0"
+                        onClick={() => setIsForgotModalOpen(false)}
+                      >
+                        Mengerti
+                      </Button>
                     </div>
                   </DialogContent>
                 </Dialog>

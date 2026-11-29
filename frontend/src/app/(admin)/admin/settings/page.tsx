@@ -161,7 +161,7 @@ function ProfilTab({ user, toast }: { user: Akun; toast: Notifikasi }) {
             <Field label="Nama Lengkap" required error={err.name} className="md:col-span-2">
               <div className="relative flex items-center"><Ikon icon={User} /><input value={nama} onChange={(e) => setNama(e.target.value)} className={`${inputCls} pl-10 ${salah("name")}`} /></div>
             </Field>
-            <Field label="Email Perusahaan" required error={err.email}>
+            <Field label="Email" required error={err.email}>
               <div className="relative flex items-center"><Ikon icon={AtSign} /><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputCls} pl-10 ${salah("email")}`} /></div>
             </Field>
             <Field label="Nomor Telepon" error={err.telepon}>

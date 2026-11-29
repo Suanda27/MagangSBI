@@ -260,7 +260,7 @@ function PengaturanForm({ user }: { user: Akun }) {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className={labelCls}>Email Korporat</label>
+                <label className={labelCls}>Email</label>
                 <div className="relative"><Mail className="absolute left-3.5 top-3 w-4 h-4 text-slate-400 pointer-events-none" /><input type="email" value={profile.email} onChange={(e) => setProfile({ ...profile, email: e.target.value })} className={fieldCls} /></div>
                 {profilErr.email && <p className="mt-1.5 text-xs text-red-600 font-medium animate-in fade-in slide-in-from-top-2 duration-300">{profilErr.email}</p>}
               </div>

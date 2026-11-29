@@ -138,10 +138,10 @@ export default function TambahPenggunaPage() {
                 {err.nik ? <Galat pesan={err.nik} /> : <span className="text-[11px] text-slate-400">NIK harus unik di seluruh sistem.</span>}
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-700">Email Perusahaan <span className="text-rose-500">*</span></label>
+                <label className="text-xs font-semibold text-slate-700">Email <span className="text-rose-500">*</span></label>
                 <div className="relative flex items-center">
                   <AtSign className="absolute left-3 w-[18px] h-[18px] text-slate-400" />
-                  <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="nama@sbi.co.id" className={`${inputDasar} ${salah("email")}`} />
+                  <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="nama@email.com" className={`${inputDasar} ${salah("email")}`} />
                 </div>
                 <Galat pesan={err.email} />
               </div>
@@ -237,7 +237,7 @@ export default function TambahPenggunaPage() {
               <div className="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-2xl shadow-inner mb-2">{name.trim() ? initialsOf(name) : "--"}</div>
               <h3 className="text-base font-semibold text-slate-900 truncate w-full">{name || "Nama Pengguna"}</h3>
               <p className="text-xs text-slate-400 font-mono mt-1">NIK: {nik || "2201XXXX"}</p>
-              <span className="text-xs text-blue-700 font-medium mt-1 break-all">{email || "user@sbi.co.id"}</span>
+              <span className="text-xs text-blue-700 font-medium mt-1 break-all">{email || "user@email.com"}</span>
               <div className="flex items-center gap-2 mt-3">
                 <div className="px-2 py-1 rounded bg-white shadow-sm flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5 text-slate-400" />
