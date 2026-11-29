@@ -232,19 +232,6 @@ export default function RegisterPage() {
     }
   };
 
-  const fillSampleData = () => {
-    setFormData({
-      fullName: "Tes Pendaftaran",
-      nik: `TES-${Date.now().toString().slice(-6)}`,
-      email: `tes.${Date.now().toString().slice(-6)}@sbi.test`,
-      section: "IS",
-      password: "Enterprise@2026",
-      confirmPassword: "Enterprise@2026",
-    });
-    setErrors({});
-    setGeneralError("");
-  };
-
   const fieldError = (key: string) =>
     errors[key] ? (
       <p className="text-xs text-red-600 font-medium animate-in fade-in slide-in-from-top-2 duration-300">
@@ -324,7 +311,7 @@ export default function RegisterPage() {
 
         {/* Bottom copyright / metadata */}
         <div className="login-reveal relative z-10 text-xs text-blue-200/60 flex items-center justify-between pt-6" style={d(1000)}>
-          <span>© 2026 PT Solusi Bangun Indonesia Tbk</span>
+          <span>© 2026 PT Sumitomo Wiring Systems Batam Indonesia</span>
           <div className="flex gap-4 font-medium text-blue-200/70">
             <a href="#" className="hover:text-white transition-colors">Privasi</a>
             <a href="#" className="hover:text-white transition-colors">Ketentuan</a>
@@ -527,19 +514,6 @@ export default function RegisterPage() {
                     </button>
                   </div>
                   {fieldError("confirmPassword")}
-                </div>
-
-                {/* Quick Demo Autofill */}
-                <div className="login-reveal flex justify-end pt-1" style={d(700)}>
-                  {process.env.NODE_ENV === "development" && (
-                    <button
-                      type="button"
-                      onClick={fillSampleData}
-                      className="text-xs font-semibold text-slate-400 hover:text-blue-600 transition-colors"
-                    >
-                      Isi otomatis (Uji Coba)
-                    </button>
-                  )}
                 </div>
 
                 {/* Submit Button */}

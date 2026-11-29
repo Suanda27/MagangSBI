@@ -25,7 +25,7 @@ export default function SupervisorLayoutWrapper({ children }: { children: React.
 
         <footer className="w-full border-t border-slate-200 bg-white py-4 px-4 md:px-8">
           <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-slate-400">
-            <p>© 2026 PT Solusi Bangun Indonesia Tbk — Portal Pengawasan Layanan Internal</p>
+            <p>© 2026 PT Sumitomo Wiring Systems Batam Indonesia — Portal Pengawasan Layanan Internal</p>
             <div className="flex items-center gap-5">
               <a className="hover:text-slate-600 transition-colors" href="#">Privasi</a>
               <a className="hover:text-slate-600 transition-colors" href="#">Ketentuan</a>
