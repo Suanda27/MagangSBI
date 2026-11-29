@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { CountUp, FxCard } from "@/components/fx/motion";
 import PageHeader from "@/components/supervisor/page-header";
-import ReadOnlyBadge from "@/components/supervisor/read-only-badge";
 import StatusTiketBadge from "@/components/employee/status-tiket-badge";
 import { getDashboardSupervisor } from "@/lib/api/dashboard";
 import { errorMessage } from "@/lib/api/errors";
@@ -150,9 +149,7 @@ export default function MonitoringPage() {
 
   return (
     <>
-      <PageHeader title="Monitoring Permintaan" description="Pantau status dan perkembangan seluruh permintaan layanan yang ditujukan ke section Anda.">
-        <ReadOnlyBadge label="Supervisor (Read-Only)" />
-      </PageHeader>
+      <PageHeader title="Monitoring Permintaan" description="Pantau status dan perkembangan seluruh permintaan layanan yang ditujukan ke section Anda." />
 
       <section className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         {stats.map((st, i) => (

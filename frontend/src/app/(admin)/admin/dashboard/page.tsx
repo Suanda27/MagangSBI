@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { UserPlus, PlusCircle, Share2, User, Building2, Wrench, ShieldCheck, PieChart, ArrowRight } from "lucide-react";
+import { UserPlus, PlusCircle, User, Building2, Wrench, ShieldCheck, PieChart, ArrowRight } from "lucide-react";
 import { CountUp, FxCard } from "@/components/fx/motion";
 import { Avatar } from "@/components/shared/display";
 import { StatusTiketBadge } from "@/components/shared/status-badge";
@@ -12,17 +12,6 @@ import { tanggalJam } from "@/lib/shared/format";
 
 // Helper delay animasi bertahap
 const dl = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
-
-const quickLinks = [
-  { href: "/admin/dashboard", label: "Dashboard", active: true },
-  { href: "/admin/pengguna", label: "Pengguna" },
-  { href: "/admin/section", label: "Section" },
-  { href: "/admin/layanan", label: "Layanan" },
-  { href: "/admin/pic", label: "PIC" },
-  { href: "/admin/permintaan", label: "Permintaan" },
-  { href: "/admin/laporan", label: "Laporan" },
-  { href: "/admin/settings", label: "Settings" },
-];
 
 /** Warna batang beban section, dari yang terbanyak ke yang tersedikit. */
 const WARNA_BEBAN = ["bg-blue-800", "bg-blue-600", "bg-sky-500", "bg-slate-400", "bg-slate-300"];
@@ -96,30 +85,6 @@ export default function AdminDashboard() {
             <PlusCircle className="w-[17px] h-[17px] transition-transform duration-500 group-hover:rotate-90" />
             <span>Tambah Layanan</span>
           </Link>
-        </div>
-      </div>
-
-      <div className="fx-reveal bg-gradient-to-r from-blue-50/90 via-indigo-50/60 to-blue-50/90 border border-blue-100 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3" style={dl(80)}>
-        <div className="flex items-center gap-2.5">
-          <Share2 className="w-5 h-5 text-blue-700" />
-          <div className="text-[12.5px]">
-            <span className="font-semibold text-blue-900">Navigasi Cepat Master &amp; Sistem:</span>
-            <span className="text-blue-800 ml-1">Pilih modul untuk langsung menuju halaman terkait</span>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
-          {quickLinks.map((q, i) => (
-            <Link
-              key={q.href}
-              href={q.href}
-              style={dl(200 + i * 40)}
-              className={`fx-reveal px-2.5 py-1 rounded font-medium transition-all duration-300 hover:-translate-y-0.5 ${
-                q.active ? "bg-blue-800 text-white hover:bg-blue-900 shadow-sm shadow-blue-800/30" : "bg-white text-slate-700 border border-blue-200 hover:bg-blue-50 hover:border-blue-300 hover:shadow-sm"
-              }`}
-            >
-              {q.label}
-            </Link>
-          ))}
         </div>
       </div>
 

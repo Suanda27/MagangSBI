@@ -13,7 +13,6 @@ import {
   CheckCircle2,
   Clock,
   Eye,
-  Info,
   Loader2,
   MailPlus,
   Pause,
@@ -26,7 +25,6 @@ import {
 } from "lucide-react";
 import { CountUp, FxCard } from "@/components/fx/motion";
 import PageHeader from "@/components/supervisor/page-header";
-import ReadOnlyBadge from "@/components/supervisor/read-only-badge";
 import StatusTiketBadge from "@/components/employee/status-tiket-badge";
 import { getDashboardSupervisor } from "@/lib/api/dashboard";
 import { errorMessage } from "@/lib/api/errors";
@@ -96,7 +94,6 @@ export default function SupervisorDashboard() {
             {new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
           </span>
         )}
-        <ReadOnlyBadge />
       </PageHeader>
 
       {error && (
@@ -115,20 +112,6 @@ export default function SupervisorDashboard() {
 
       {data && (
         <>
-          {/* Banner arahan */}
-          <section className="fx-reveal flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50 to-white p-4" style={dl(60)}>
-            <div className="flex items-start gap-3">
-              <span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"><Info className="w-4 h-4" /></span>
-              <p className="text-[13px] text-slate-600 leading-relaxed pt-1">
-                Gunakan halaman <strong className="text-slate-900">Monitoring Permintaan</strong> untuk melihat rincian alur kerja, log audit, dan dokumen pendukung setiap tiket.
-              </p>
-            </div>
-            <Link href="/supervisor/monitoring-permintaan" className="group inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-blue-200 text-[13px] font-medium text-blue-800 hover:bg-blue-50 shrink-0">
-              Buka Monitoring
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </section>
-
           {/* Ringkasan */}
           <section className="grid grid-cols-2 lg:grid-cols-5 gap-4">
             {metrics.map(({ label, value, sub, chip, icon: Icon, tone, chipTone }, i) => (
