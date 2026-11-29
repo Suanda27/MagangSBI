@@ -194,7 +194,7 @@ export default function LoginPage() {
         
         {/* Center Branding / Value Proposition */}
         <div className="my-auto py-10 md:py-0 relative z-10 max-w-lg">
-          <img alt="Logo" className="login-logo h-16 sm:h-20 w-auto mb-6 sm:mb-8 object-contain drop-shadow-2xl filter brightness-110" src="/LOGOSBI.PNG" />
+          <img alt="Logo" className="login-logo h-16 sm:h-20 w-auto mb-6 sm:mb-8 object-contain drop-shadow-2xl filter brightness-110" src="/LogoSBI.png" />
           
           <h1 className="login-reveal text-3xl sm:text-4xl font-bold tracking-tight leading-tight drop-shadow-sm" style={d(200)}>
             <span className="login-gradient-text">Sederhanakan layanan permintaan internal Anda.</span>

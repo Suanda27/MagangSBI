@@ -16,9 +16,10 @@ Metode: tinjauan kode, audit dependensi (`composer audit`, `npm audit`), pencari
 | Dependensi backend | **Lulus.** Tidak ada kerentanan |
 | Dependensi frontend | **Lulus** setelah perbaikan K-2: `npm audit` 0 kerentanan |
 | Persiapan akun produksi | **Lulus** setelah perbaikan K-1: seeder akun dikunci, ada perintah `akun:buat-admin` |
-| Header keamanan | **Perlu tindakan** (K-5) |
+| Header keamanan | **Lulus** setelah perbaikan K-5: header di backend dan frontend, diuji di browser |
+| Konfigurasi penerapan (K-3, K-4) | **Alat tersedia**: `php artisan keamanan:periksa` dan `backend/.env.production.example`; nilai produksi diisi saat penerapan |
 
-Ada 2 temuan tinggi (K-1, K-2), **keduanya sudah diperbaiki**. Tersisa **3 sedang** (K-3, K-4, K-5) dan sisanya rendah.
+Ada 2 temuan tinggi (K-1, K-2), **keduanya sudah diperbaiki**. Dari 3 temuan sedang, K-5 **sudah diperbaiki**, sedangkan K-3 dan K-4 berupa nilai konfigurasi server yang diisi saat penerapan; alat pemeriksanya sudah ada.
 
 ## 2. Temuan
 
@@ -41,20 +42,29 @@ Ada 2 temuan tinggi (K-1, K-2), **keduanya sudah diperbaiki**. Tersisa **3 sedan
 - **Verifikasi:** build produksi berhasil (35 halaman), tsc bersih, lint 0 error, dan hasil build dijalankan: halaman `/login`, `/register`, `/admin/dashboard`, `/supervisor/pengaturan` menjawab 200 dengan CSS lengkap (termasuk `shadcn/tailwind.css` dan animasi).
 - **Perhatian:** server `npm run dev` yang sedang berjalan perlu dimulai ulang agar memakai Next 16.4.6.
 
-### K-3 (Sedang): pendaftaran mandiri terbuka untuk semua domain email
+### K-3 (Sedang, ALAT TERSEDIA, NILAI DIISI SAAT PENERAPAN): pendaftaran mandiri terbuka untuk semua domain email
 Pendaftar mandiri langsung berstatus aktif dan berperan Karyawan (keputusan PRD D9, dan peran memang tidak bisa diubah lewat request). Namun `REGISTER_ALLOWED_EMAIL_DOMAINS` kosong berarti **siapa pun dengan email apa saja** bisa membuat akun dan mengakses portal. Kebijakan sandi bawaan hanya minimal 8 karakter tanpa syarat kompleksitas.
 - **Perbaikan:** isi `REGISTER_ALLOWED_EMAIL_DOMAINS` dengan domain perusahaan, dan pertimbangkan `REGISTER_PASSWORD_MIXED_CASE=true` dan `REGISTER_PASSWORD_NUMBERS=true`. Bila pendaftaran bebas tidak diinginkan, ubah `REGISTER_DEFAULT_STATUS=nonaktif` agar Admin menyetujui akun baru (keputusan produk).
+- **Yang sudah disiapkan:** `backend/.env.production.example` memuat `REGISTER_ALLOWED_EMAIL_DOMAINS` bertanda GANTI. `php artisan keamanan:periksa` **menggagalkan** penerapan bila daftar domain kosong, dan memberi peringatan bila sandi tanpa huruf besar-kecil dan angka. Kebijakan sandi di templat tetap 8 karakter karena petunjuk di form registrasi dan Admin menyebut "Min. 8 karakter"; menaikkannya perlu mengubah teks petunjuk itu juga (keputusan produk).
 
-### K-4 (Sedang): cookie sesi belum dipaksa Secure
+### K-4 (Sedang, ALAT TERSEDIA, NILAI DIISI SAAT PENERAPAN): cookie sesi belum dipaksa Secure
 `SESSION_SECURE_COOKIE` kosong, sehingga cookie tidak ditandai `Secure`. Di HTTPS ini harus `true`. `SESSION_DOMAIN`, `SANCTUM_STATEFUL_DOMAINS`, dan `FRONTEND_URL` juga harus diganti dari nilai `localhost`. Frontend dan backend harus berada pada situs yang sama (mis. `app.contoh.co.id` dan `api.contoh.co.id` dengan `SESSION_DOMAIN=.contoh.co.id`), karena Sanctum mode SPA memakai cookie.
+- **Yang sudah disiapkan:** `backend/.env.production.example` berisi `SESSION_SECURE_COOKIE=true`, `SESSION_ENCRYPT=true`, `SESSION_DOMAIN`, `SANCTUM_STATEFUL_DOMAINS`, dan `FRONTEND_URL` dengan contoh domain bertanda GANTI. `php artisan keamanan:periksa` menggagalkan penerapan bila cookie tidak `Secure`, domain sesi masih `localhost`, domain stateful atau origin CORS masih memuat alamat lokal atau bukan HTTPS.
 
-### K-5 (Sedang): tidak ada header keamanan, dan versi perangkat lunak terbuka
+### K-5 (Sedang, SUDAH DIPERBAIKI): tidak ada header keamanan, dan versi perangkat lunak terbuka
 Respons backend dan frontend tidak memuat `X-Frame-Options` atau `frame-ancestors` (rawan clickjacking), `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, maupun `Strict-Transport-Security`. Respons juga membuka `X-Powered-By: PHP/8.4.16` dan `X-Powered-By: Next.js`.
 - **Perbaikan:** di `next.config.ts` set `poweredByHeader: false` dan tambah `headers()` (X-Frame-Options `DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, serta CSP yang diuji). Di web server backend set `expose_php = Off` dan HSTS bila sudah HTTPS penuh.
+- **Perbaikan yang diterapkan:**
+  - **Backend:** middleware `TambahHeaderKeamanan` di semua respons: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, CSP `default-src 'none'; frame-ancestors 'none'` untuk JSON (untuk respons lain `frame-ancestors 'none'`), HSTS hanya bila permintaan lewat HTTPS, dan `X-Powered-By` dihapus. Header yang sudah diisi (mis. nosniff pada unduhan lampiran) tidak ditimpa.
+  - **Frontend (`next.config.ts`):** `poweredByHeader: false`, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, serta **CSP pada build produksi**: `default-src 'self'`, tanpa sumber eksternal, `connect-src` hanya diri sendiri dan URL backend (dari `NEXT_PUBLIC_BACKEND_URL`), `frame-ancestors 'none'`, `object-src 'none'`, `base-uri` dan `form-action` dibatasi. HSTS dan `upgrade-insecure-requests` hanya bila backend berskema HTTPS. Skrip dan gaya inline masih diizinkan (`'unsafe-inline'`) karena skrip bootstrap Next.js; CSP berbasis nonce membuat semua halaman dinamis dan tidak dipilih.
+  - **Verifikasi di browser** (build produksi dan backend sementara pada port berbeda): halaman login, Dashboard, Monitoring, Laporan, Pengaturan, dialog logout, dan ekspor CSV/Excel/PDF Admin berjalan tanpa satu pun pelanggaran CSP. Kontrol positif: gambar, skrip, fetch, dan iframe ke domain luar **terblokir** dan tercatat di konsol, jadi CSP benar-benar aktif.
+  - **Tes:** `HeaderKeamananTest` (5 tes).
+- **Masih manual di server:** `expose_php = Off` di `php.ini` dan HSTS di web server bila TLS diakhiri di sana. Mode `next dev` sengaja tanpa CSP (HMR butuh eval dan websocket).
 
-### K-6 (Rendah): halaman bawaan
-- Halaman `/` frontend masih template `create-next-app` (tombol "Deploy Now" ke Vercel). Ganti dengan pengalihan ke `/login`.
-- `/` di backend menyajikan halaman `welcome` Laravel (tanpa nomor versi). Sebaiknya dihapus atau diganti respons 404.
+### K-6 (Rendah, SEBAGIAN DIPERBAIKI): halaman bawaan
+- Halaman `/` frontend masih template `create-next-app` (tombol "Deploy Now" ke Vercel). **Diperbaiki:** sekarang dialihkan ke `/login`.
+- **Temuan tambahan, diperbaiki:** halaman login memuat logo dari `/LOGOSBI.PNG` padahal berkasnya `LogoSBI.png`. Di Windows tampil normal (nama tidak peka huruf besar-kecil), tetapi di server Linux logo login akan hilang (404). Kini memakai `/LogoSBI.png`.
+- `/` di backend menyajikan halaman `welcome` Laravel (tanpa nomor versi). **Belum diubah**; sekarang sudah dilarang dibingkai dan tidak membocorkan apa pun, jadi risikonya rendah.
 
 ### K-7 (Rendah): nilai bawaan `.env.example`
 `APP_DEBUG=true`, `APP_ENV=local`, `DB_USERNAME=root` tanpa sandi, dan `SEED_DEFAULT_PASSWORD=password`. Aman untuk pengembangan, tetapi **tidak boleh disalin apa adanya ke produksi** (lihat bagian 4).
@@ -93,6 +103,8 @@ Respons backend dan frontend tidak memuat `X-Frame-Options` atau `frame-ancestor
 
 ## 4. Daftar periksa produksi
 
+Mulailah dari templat `backend/.env.production.example`: salin menjadi `.env` di server, ganti semua nilai bertanda GANTI, lalu `php artisan key:generate`.
+
 Nilai `.env` backend yang **wajib diganti** (jangan salin dari `.env.example`):
 
 | Kunci | Nilai produksi |
@@ -117,7 +129,7 @@ Perintah penerapan (urutan):
 1. `composer install --no-dev --optimize-autoloader`
 2. `php artisan migrate --force`
 3. `php artisan db:seed` (di luar lokal hanya mengisi data master: Bagian, Layanan, Lokasi, Pengaturan; akun contoh otomatis dilewati). Lalu buat Admin pertama: `php artisan akun:buat-admin` (sandi minimal 12 karakter).
-4. `php artisan config:cache`, `php artisan route:cache`, `php artisan view:cache`
+4. `php artisan config:cache`, `php artisan route:cache`, `php artisan view:cache`, lalu **`php artisan keamanan:periksa`**. Perintah ini harus berakhir "Semua pemeriksaan wajib lolos"; bila ada yang GAGAL, kode keluarnya bukan 0 sehingga bisa dipasang di skrip penerapan. Perintah ini juga memeriksa akun contoh `@sbi.test` yang tersisa dan keberadaan Admin aktif
 5. `npm ci` lalu `npm run build` dan `npm run start` (atau di belakang proses manajer)
 
 Server dan operasional:
