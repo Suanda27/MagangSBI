@@ -12,6 +12,7 @@ lalu catat temuan di bagian *Catatan temuan* paling bawah.
 | 0.2 | `cd backend`, lalu `composer install` | ☐ |
 | 0.3 | `.env` backend terisi (MySQL, `SESSION_DOMAIN`, `SANCTUM_STATEFUL_DOMAINS`). Lihat `.env.example` | ☐ |
 | 0.4 | `php artisan migrate:fresh --seed` (data awal: 5 section, layanan, plant, lantai, 18 akun contoh) | ☐ |
+| 0.4b | (Opsional, hanya lokal) `php artisan db:seed --class=TiketContohSeeder` mengisi 24 tiket contoh di semua status dan section supaya dashboard dan laporan langsung terisi. Seeder menolak berjalan selain di `APP_ENV=local`, dan dilewati bila sudah ada tiket. Untuk mengulang: `migrate:fresh --seed`, lalu jalankan lagi | ☐ |
 | 0.5 | Jalankan backend: `php artisan serve` (port 8000) | ☐ |
 | 0.6 | `cd frontend`, `npm install`, lalu `npm run dev` (port 3000). Buka `http://localhost:3000` | ☐ |
 | 0.7 | Siapkan dua berkas uji: satu gambar `.jpg` atau `.png` kecil dan satu `.pdf` kecil. Siapkan juga satu berkas `.docx` dan satu gambar lebih dari 5 MB untuk uji penolakan | ☐ |
