@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dialog";
 import { 
   BadgeCheck, 
-  Clock, 
+  FileSpreadsheet,
   Shield, 
   Headset, 
   IdCard, 
@@ -51,7 +51,7 @@ const PARTICLES = [
 
 const FEATURES = [
   { icon: BadgeCheck, label: "Pelacakan langsung (Real-time)" },
-  { icon: Clock, label: "Pelacakan status real-time" },
+  { icon: FileSpreadsheet, label: "Laporan dan ekspor Excel/PDF" },
   { icon: Shield, label: "Akses masuk tunggal terpusat" },
   { icon: Headset, label: "Dukungan khusus dari PIC" },
 ];
@@ -135,13 +135,6 @@ export default function LoginPage() {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const fillQuickCredentials = () => {
-    // Akun contoh dari PenggunaSeeder (hanya tersedia di mode pengembangan).
-    setNikEmail("karyawan.is@sbi.test");
-    setPassword("password");
-    setErrorMsg("");
   };
 
   const sendResetRequest = () => {
@@ -360,7 +353,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* Remember me & Quick Test Links */}
+            {/* Remember me */}
             <div className="login-reveal flex items-center justify-between pt-1" style={d(550)}>
               <div className="flex items-center space-x-2">
                 <Checkbox id="remember" checked={remember} onCheckedChange={(v) => setRemember(v === true)} className="border-slate-300 transition-all duration-200 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600 data-[state=checked]:scale-110" />
@@ -368,11 +361,6 @@ export default function LoginPage() {
                   Ingat sesi saya
                 </label>
               </div>
-              {process.env.NODE_ENV === "development" && (
-                <button type="button" className="text-xs font-semibold text-slate-400 hover:text-blue-600 transition-colors" onClick={fillQuickCredentials}>
-                  Isi otomatis (Uji Coba)
-                </button>
-              )}
             </div>
 
             {/* Primary Submit Button */}
