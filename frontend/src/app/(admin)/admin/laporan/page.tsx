@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, FileSpreadsheet, Filter, Inbox, Printer, RotateCcw } from "lucide-react";
+import { Filter, Inbox, Printer, RotateCcw } from "lucide-react";
 import { EmptyState } from "@/components/shared/display";
+import { MenuEkspor } from "@/components/shared/menu-ekspor";
 import { Pagination } from "@/components/shared/pagination";
 import { StatusTiketBadge } from "@/components/shared/status-badge";
 import {
@@ -11,14 +12,13 @@ import {
   getPicMapping,
   getPlants,
   getSectionsAdmin,
-  unduhLaporanCsv,
+  unduhLaporanAdmin,
   type FilterLaporan,
   type LayananAdminApi,
   type PicMappingApi,
   type PlantApi,
   type SectionAdminApi,
 } from "@/lib/api/admin";
-import { errorMessage } from "@/lib/api/errors";
 import { useDaftar } from "@/lib/admin/use-daftar";
 import { tanggalJam } from "@/lib/shared/format";
 import { STATUS_API, type StatusApi } from "@/lib/shared/status";
@@ -63,7 +63,6 @@ export default function LaporanPage() {
   const [plant, setPlant] = useState("");
   const [status, setStatus] = useState("");
   const [halaman, setHalaman] = useState(1);
-  const [mengunduh, setMengunduh] = useState(false);
   const [galatUnduh, setGalatUnduh] = useState<string | null>(null);
 
   // Pilihan filter diambil dari master data.
@@ -121,24 +120,6 @@ export default function LaporanPage() {
     setHalaman(1);
   };
 
-  const unduh = async () => {
-    setMengunduh(true);
-    setGalatUnduh(null);
-    try {
-      const { blob, nama } = await unduhLaporanCsv(filter);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = nama;
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch (e) {
-      setGalatUnduh(errorMessage(e, "Gagal mengunduh laporan."));
-    } finally {
-      setMengunduh(false);
-    }
-  };
-
   const kartu = [
     { label: "Total Permintaan", value: jumlah, sub: "Tiket dalam filter terpilih" },
     { label: "Menunggu", value: s?.submitted ?? 0, sub: `${persen(s?.submitted ?? 0, jumlah).toFixed(1)}% belum diambil PIC` },
@@ -166,9 +147,12 @@ export default function LaporanPage() {
           <button onClick={() => window.print()} className="inline-flex items-center gap-2 bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold shadow-sm hover:bg-slate-50 transition-colors">
             <Printer className="w-[18px] h-[18px]" /> Cetak
           </button>
-          <button onClick={unduh} disabled={mengunduh || kustomTidakValid} className="inline-flex items-center gap-2 bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm hover:bg-blue-800 disabled:opacity-60 transition-colors">
-            {mengunduh ? <Download className="w-[18px] h-[18px] animate-bounce" /> : <FileSpreadsheet className="w-[18px] h-[18px]" />} {mengunduh ? "Menyiapkan..." : "Ekspor CSV (Excel)"}
-          </button>
+          <MenuEkspor
+            unduh={(format) => unduhLaporanAdmin(format, filter)}
+            nonaktif={kustomTidakValid}
+            onGalat={setGalatUnduh}
+            onSelesai={() => setGalatUnduh(null)}
+          />
         </div>
       </div>
 

@@ -125,7 +125,12 @@ Statistik **pribadi**: hanya tiket yang ditangani PIC itu sendiri (`id_pic` = di
 `rata_rata_jam`), `selesai` (`jumlah`, `rata_rata_jam`, `tanpa_revisi_persen`; `null` bila belum ada tiket selesai), dan
 `antrean_saat_ini` (tiket baru di section PIC yang masih menunggu keputusan; tidak terpengaruh filter). Nilai tidak valid dijawab 422.
 
-## `GET /api/pic/laporan/ekspor`
-Tiket yang PIC ini tangani (sesuai filter) sebagai CSV dengan format yang sama seperti ekspor Admin
-(UTF-8 BOM, titik koma, sel berawalan `=`, `+`, `-`, `@` dinetralkan). Dibatasi 20 permintaan per menit.
-Penulis CSV dipakai bersama oleh Admin dan PIC (`App\Services\EksporTiketCsv`).
+## `GET /api/pic/laporan/ekspor?format=csv|excel|pdf`
+Tiket yang PIC ini tangani (sesuai filter) sebagai berkas. `format` boleh dikosongkan (bawaan `csv`); nilai selain
+`csv`, `excel`, `pdf` dijawab 422. Dibatasi 20 permintaan per menit.
+- **CSV**: UTF-8 BOM, titik koma, sel berawalan `=`, `+`, `-`, `@` dinetralkan (`App\Services\EksporTiketCsv`).
+- **Excel (.xlsx)**: seluruh isian pengguna disimpan sebagai teks, tidak pernah rumus aktif.
+- **PDF**: memuat judul, filter aktif, dan ringkasan (total, per status, rata-rata selesai), maksimal
+  `EksporTiket::MAKS_BARIS_PDF` (100) tiket; di atas itu dijawab 422 dan pengguna diminta mempersempit filter atau memakai CSV atau Excel.
+Ketiganya disajikan oleh `App\Services\EksporTiket`, layanan yang sama dengan ekspor Admin dan Supervisor.
+Nilai filter tidak valid dijawab 422.

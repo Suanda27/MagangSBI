@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\StatusPermintaan;
 use App\Models\Permintaan;
 use Dompdf\Dompdf;
 use Dompdf\Options;
@@ -56,6 +57,24 @@ class EksporTiket
             self::FORMAT_PDF => $this->pdf($query, $awalan, $opsi),
             default => throw ValidationException::withMessages(['format' => 'Format ekspor harus csv, excel, atau pdf.']),
         };
+    }
+
+    /**
+     * Ringkasan untuk kepala PDF dari hasil ringkasan() laporan Admin atau PIC: total, jumlah per status,
+     * dan rata-rata waktu selesai.
+     *
+     * @param  array<string,mixed>  $r
+     * @return array<string,string|int|float|null>
+     */
+    public static function ringkasanPdf(array $r): array
+    {
+        $ringkas = ['Total tiket' => $r['total']];
+        foreach (StatusPermintaan::cases() as $s) {
+            $ringkas[$s->label()] = $r['per_status'][$s->value];
+        }
+        $ringkas['Rata-rata selesai (jam)'] = $r['selesai']['rata_rata_jam'];
+
+        return $ringkas;
     }
 
     /** @return list<string> */
