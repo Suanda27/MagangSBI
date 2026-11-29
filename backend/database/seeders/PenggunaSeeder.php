@@ -7,6 +7,7 @@ use App\Enums\StatusAkun;
 use App\Models\Bagian;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 /**
  * Akun contoh untuk pengembangan lokal: 1 Admin, 1 Supervisor per section, PIC (dua orang di
@@ -17,8 +18,24 @@ use Illuminate\Database\Seeder;
  */
 class PenggunaSeeder extends Seeder
 {
+    /**
+     * Akun contoh bersandi bawaan hanya boleh dibuat di lingkungan pengembangan dan tes. Daftar putih (bukan "selain
+     * production") supaya staging atau nama lingkungan lain yang terjangkau internet juga terlindungi.
+     */
+    public static function diizinkan(): bool
+    {
+        return app()->environment(['local', 'testing']);
+    }
+
     public function run(): void
     {
+        if (! self::diizinkan()) {
+            throw new RuntimeException(
+                'PenggunaSeeder membuat akun contoh bersandi bawaan (termasuk Admin) dan hanya boleh dijalankan di APP_ENV=local. '
+                .'Di server sungguhan buat Admin pertama dengan: php artisan akun:buat-admin'
+            );
+        }
+
         $password = env('SEED_DEFAULT_PASSWORD', 'password');
         $bagian = Bagian::pluck('id', 'kode_bagian');
 
