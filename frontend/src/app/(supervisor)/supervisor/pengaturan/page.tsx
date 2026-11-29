@@ -197,15 +197,15 @@ function PengaturanForm({ user }: { user: Akun }) {
 
       {/* Kartu profil */}
       <section className="fx-reveal relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" style={dl(60)}>
-        <div className="h-20 bg-gradient-to-r from-blue-900 via-blue-700 to-indigo-600 relative">
+        <div className="h-24 sm:h-28 bg-gradient-to-r from-blue-900 via-blue-700 to-indigo-600 relative">
           <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:18px_18px]" />
         </div>
-        <div className="px-5 pb-5 -mt-9 flex flex-col sm:flex-row sm:items-end gap-4">
-          <div className="relative">
-            <div className="w-[72px] h-[72px] rounded-2xl bg-gradient-to-br from-blue-700 to-blue-950 text-white flex items-center justify-center text-2xl font-semibold ring-4 ring-white shadow-lg">{initialsOf(user.name)}</div>
+        <div className="px-5 sm:px-8 pb-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6">
+          <div className="relative shrink-0 -mt-10 sm:-mt-12 self-start">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-blue-700 to-blue-950 text-white flex items-center justify-center text-3xl font-semibold ring-4 ring-white shadow-lg">{initialsOf(user.name)}</div>
             <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 ring-2 ring-white text-white flex items-center justify-center"><ShieldCheck className="w-3.5 h-3.5" /></span>
           </div>
-          <div className="flex-1 pb-1">
+          <div className="flex-1 min-w-0 sm:pt-4 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-xl font-semibold text-slate-900">{user.name}</h2>
               <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">Aktif</span>
