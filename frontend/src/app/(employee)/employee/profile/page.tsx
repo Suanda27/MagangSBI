@@ -49,18 +49,18 @@ export default function ProfilePage() {
       <PageHeader title="Profile" description="Informasi akun dan data kepegawaian Anda." />
 
       <section className="fx-reveal relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" style={dl(60)}>
-        <div className="h-24 bg-gradient-to-r from-blue-900 via-blue-700 to-indigo-600 relative">
+        <div className="h-24 sm:h-28 bg-gradient-to-r from-blue-900 via-blue-700 to-indigo-600 relative">
           <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:18px_18px]" />
         </div>
-        <div className="px-5 pb-5 -mt-10 flex flex-col sm:flex-row sm:items-end gap-4">
-          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-700 to-blue-950 text-white flex items-center justify-center text-2xl font-semibold ring-4 ring-white shadow-lg">
+        <div className="px-5 sm:px-8 pb-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6">
+          <div className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 shrink-0 -mt-10 sm:-mt-12 self-start rounded-2xl bg-gradient-to-br from-blue-700 to-blue-950 text-white flex items-center justify-center text-3xl font-semibold ring-4 ring-white shadow-lg">
             {initialsOf(user.name)}
           </div>
-          <div className="flex-1 pb-1">
+          <div className="flex-1 min-w-0 sm:pt-4 space-y-1.5">
             <h2 className="text-xl font-semibold text-slate-900">{user.name}</h2>
             <p className="text-[13px] text-slate-500 flex items-center gap-1.5">{user.jabatan ?? "-"} • {user.role_label}<BadgeCheck className="w-4 h-4 text-blue-600" /></p>
           </div>
-          <div className="flex gap-2.5">
+          <div className="flex flex-wrap gap-2.5 sm:pt-4">
             <Link href="/employee/pengaturan" className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-[13px] font-medium text-slate-700 hover:border-blue-200 hover:text-blue-900">
               <Pencil className="w-4 h-4" />Edit Profile
             </Link>
