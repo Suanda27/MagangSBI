@@ -18,7 +18,6 @@ import {
   X,
 } from "lucide-react";
 import PageHeader from "@/components/supervisor/page-header";
-import ReadOnlyBadge from "@/components/supervisor/read-only-badge";
 import { useAuth } from "@/lib/auth/auth-context";
 import { changePassword, updateProfile } from "@/lib/api/auth";
 import { getDashboardSupervisor } from "@/lib/api/dashboard";
@@ -183,9 +182,7 @@ function PengaturanForm({ user }: { user: Akun }) {
 
   return (
     <>
-      <PageHeader title="Pengaturan Akun" description="Kelola informasi profil dan keamanan akun pengawasan Anda.">
-        <ReadOnlyBadge label="Supervisor (Read-Only)" />
-      </PageHeader>
+      <PageHeader title="Pengaturan Akun" description="Kelola informasi profil dan keamanan akun pengawasan Anda." />
 
       {toast && (
         <div className="fixed top-20 right-4 md:right-8 z-50 flex items-center gap-3 rounded-xl border border-emerald-200 bg-white pl-4 pr-3 py-3 shadow-xl animate-in fade-in slide-in-from-top-4 duration-300">

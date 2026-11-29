@@ -9,7 +9,6 @@ import {
   BarChart3,
   Settings,
   X,
-  Eye,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
@@ -108,16 +107,6 @@ export default function SupervisorSidebar({ isOpen, setIsOpen }: SupervisorSideb
             ))}
           </nav>
 
-          {/* Penanda mode read-only */}
-          <div className="fx-reveal mx-4 mt-auto mb-4 rounded-xl border border-blue-100 bg-blue-50/60 p-3.5" style={delay(450)}>
-            <div className="flex items-center gap-2 text-[12px] font-semibold text-blue-900">
-              <Eye className="w-4 h-4" />
-              Mode Pengawasan
-            </div>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">
-              Anda dapat memantau dan merekap data. Perubahan status dilakukan oleh PIC.
-            </p>
-          </div>
         </div>
 
         <div className="relative p-4 border-t border-slate-100">

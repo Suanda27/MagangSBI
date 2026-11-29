@@ -26,7 +26,6 @@ import {
 } from "lucide-react";
 import { CountUp, FxCard } from "@/components/fx/motion";
 import PageHeader from "@/components/supervisor/page-header";
-import ReadOnlyBadge from "@/components/supervisor/read-only-badge";
 import { DonutChart, HBarList, TrendBars } from "@/components/supervisor/charts";
 import StatusTiketBadge from "@/components/employee/status-tiket-badge";
 import { errorMessage } from "@/lib/api/errors";
@@ -201,7 +200,6 @@ export default function LaporanPage() {
   return (
     <>
       <PageHeader title="Laporan & Rekapitulasi Layanan" description="Analisis volume dan penyelesaian tiket pada section yang Anda supervisi.">
-        <ReadOnlyBadge label="Supervisor (Read-Only)" />
         <button
           type="button"
           onClick={() => window.print()}
