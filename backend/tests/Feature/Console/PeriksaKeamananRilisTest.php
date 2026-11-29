@@ -30,6 +30,7 @@ class PeriksaKeamananRilisTest extends TestCase
             'sanctum.stateful' => ['app.contoh.co.id'],
             'cors.allowed_origins' => ['https://app.contoh.co.id'],
             'register.allowed_email_domains' => ['contoh.co.id'],
+            'register.default_status' => 'aktif',
             'register.password' => ['min' => 8, 'mixed_case' => true, 'numbers' => true, 'symbols' => false],
             "database.connections.{$koneksi}.username" => 'ism_app',
             "database.connections.{$koneksi}.password" => 'rahasia',
@@ -59,7 +60,8 @@ class PeriksaKeamananRilisTest extends TestCase
             'domain sesi localhost (K-4)' => [['session.domain' => 'localhost'], 'SESSION_DOMAIN'],
             'stateful memuat localhost (K-4)' => [['sanctum.stateful' => ['app.contoh.co.id', 'localhost:3000']], 'SANCTUM_STATEFUL_DOMAINS'],
             'CORS ke localhost (K-4)' => [['cors.allowed_origins' => ['http://localhost:3000']], 'FRONTEND_URL'],
-            'pendaftaran terbuka untuk semua domain (K-3)' => [['register.allowed_email_domains' => []], 'REGISTER_ALLOWED_EMAIL_DOMAINS'],
+            'pendaftaran terbuka dan langsung aktif (K-3)' => [['register.allowed_email_domains' => [], 'register.default_status' => 'aktif'], 'Pendaftaran akun'],
+            'status bawaan tidak sah dianggap aktif (K-3)' => [['register.allowed_email_domains' => [], 'register.default_status' => 'sembarang'], 'Pendaftaran akun'],
         ];
     }
 
@@ -75,6 +77,24 @@ class PeriksaKeamananRilisTest extends TestCase
         $this->artisan('keamanan:periksa')
             ->expectsOutputToContain($judul)
             ->assertFailed();
+    }
+
+    public function test_email_pribadi_diizinkan_bila_akun_baru_menunggu_persetujuan_admin(): void
+    {
+        $this->konfigurasiAman();
+        config(['register.allowed_email_domains' => [], 'register.default_status' => 'nonaktif']);
+
+        $this->artisan('keamanan:periksa')
+            ->expectsOutputToContain('disetujui Admin')
+            ->assertSuccessful();
+    }
+
+    public function test_domain_dibatasi_lolos_walau_akun_baru_langsung_aktif(): void
+    {
+        $this->konfigurasiAman();
+        config(['register.allowed_email_domains' => ['contoh.co.id'], 'register.default_status' => 'aktif']);
+
+        $this->artisan('keamanan:periksa')->assertSuccessful();
     }
 
     public function test_database_root_atau_tanpa_sandi_menggagalkan(): void

@@ -179,7 +179,7 @@ export default function DetailPenggunaPage() {
             {info("NIK", u.nik ?? "—", true)}
             {info("Role Sistem", <span className="text-blue-700">{ROLE_LABEL[u.role]}</span>)}
           </div>
-          {info("Email Perusahaan", u.email, true)}
+          {info("Email", u.email, true)}
           <div className="grid grid-cols-2 gap-3">
             {info("Jabatan", <span className="flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5 text-slate-400" />{u.jabatan || "—"}</span>)}
             {info("Telepon", u.telepon || "—")}

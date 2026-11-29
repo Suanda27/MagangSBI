@@ -25,7 +25,7 @@ class DomainEmailDiizinkan implements ValidationRule
         $domain = strtolower(substr(strrchr((string) $value, '@') ?: '', 1));
 
         if (! in_array($domain, $domains, true)) {
-            $fail('Gunakan email resmi perusahaan ('.implode(', ', array_map(fn ($d) => '@'.$d, $domains)).').');
+            $fail('Gunakan email dengan domain yang diizinkan ('.implode(', ', array_map(fn ($d) => '@'.$d, $domains)).').');
         }
     }
 }
