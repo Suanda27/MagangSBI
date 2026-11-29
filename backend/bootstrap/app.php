@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureAkunAktif;
 use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\TambahHeaderKeamanan;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Sanctum mode SPA: request dari frontend memakai sesi cookie + CSRF.
         $middleware->statefulApi();
+
+        // Header keamanan (anti-clickjacking, nosniff, CSP untuk JSON, HSTS bila HTTPS) di semua respons.
+        $middleware->append(TambahHeaderKeamanan::class);
 
         // API murni: tidak ada halaman login di backend, jadi tamu tidak pernah dialihkan. Tanpa baris ini,
         // permintaan tanpa header "Accept: application/json" membuat framework mencari rute "login" yang tidak
