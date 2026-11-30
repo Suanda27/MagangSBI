@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Inbox, Hourglass, CheckCircle2, BarChart3, User, X, Wrench, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Inbox, Hourglass, CheckCircle2, BarChart3, User, X, type LucideIcon } from "lucide-react";
 import { useRingkasan } from "@/lib/pic/store";
 import TombolLogout from "@/components/shared/tombol-logout";
+import LogoSbi from "@/components/shared/logo-sbi";
 
 interface PicSidebarProps {
   isOpen: boolean;
@@ -53,9 +54,7 @@ export default function PicSidebar({ isOpen, setIsOpen }: PicSidebarProps) {
 
         <div className="relative flex flex-col flex-1 overflow-y-auto">
           <div className="h-16 px-6 flex items-center gap-3 border-b border-slate-100 relative">
-            <div className="fx-shine w-9 h-9 rounded-lg bg-gradient-to-br from-blue-700 to-blue-900 flex items-center justify-center text-white shadow-md shadow-blue-900/20 shrink-0 transition-transform duration-500 hover:rotate-[8deg] hover:scale-110">
-              <Wrench className="w-5 h-5" />
-            </div>
+            <LogoSbi jenis="tanda" className="shrink-0" gambarClassName="w-10 h-10" />
             <div className="fx-reveal-x flex flex-col min-w-0" style={delay(100)}>
               <span className="text-[15px] font-semibold text-slate-900 leading-tight tracking-tight truncate">ISM System</span>
               <span className="text-xs text-slate-400">PIC Operations</span>
