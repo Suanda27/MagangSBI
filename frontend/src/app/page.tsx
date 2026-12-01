@@ -77,8 +77,8 @@ export default function Beranda() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo/logo-sbi-tanda-putih.svg" alt="" aria-hidden className="lp-orbit pointer-events-none absolute -right-48 top-8 -z-10 hidden h-[44rem] w-[44rem] opacity-[0.045] lg:block" />
 
-        <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 pb-24 pt-32 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-32 lg:pt-40">
-          <div>
+        <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 pb-24 pt-32 sm:px-8 grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] lg:pb-32 lg:pt-40">
+          <div className="min-w-0">
             <Muncul>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-1.5 text-xs font-medium text-blue-100 backdrop-blur">
                 <span className="relative flex h-2 w-2">
@@ -138,7 +138,7 @@ export default function Beranda() {
             </Muncul>
           </div>
 
-          <Muncul jeda={300} className="lg:pl-4">
+          <Muncul jeda={300} className="min-w-0 lg:pl-4">
             <VisualHero />
           </Muncul>
         </div>
