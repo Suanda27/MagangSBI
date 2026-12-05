@@ -80,28 +80,18 @@ export default function Beranda() {
         <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 pb-24 pt-32 sm:px-8 grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] lg:pb-32 lg:pt-40">
           <div className="min-w-0">
             <Muncul>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-1.5 text-xs font-medium text-blue-100 backdrop-blur">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                Sistem layanan internal PT Sumitomo Wiring Systems Batam Indonesia
-              </span>
-            </Muncul>
-
-            <Muncul jeda={120}>
-              <h1 className="mt-7 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+              <h1 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
                 <span className="lp-teks-gradien">Satu pintu</span> untuk setiap permintaan layanan internal.
               </h1>
             </Muncul>
 
-            <Muncul jeda={240}>
+            <Muncul jeda={120}>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-blue-100/75 sm:text-lg">
                 Ajukan, pantau, dan selesaikan permintaan ke lima section, dari pengajuan sampai konfirmasi, dalam satu platform yang rapi, terukur, dan transparan.
               </p>
             </Muncul>
 
-            <Muncul jeda={360}>
+            <Muncul jeda={240}>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/login"
@@ -119,7 +109,7 @@ export default function Beranda() {
               </div>
             </Muncul>
 
-            <Muncul jeda={480}>
+            <Muncul jeda={360}>
               <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-white/10 pt-8">
                 {[
                   { n: 5, l: "Section layanan" },
